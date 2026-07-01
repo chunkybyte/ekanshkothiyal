@@ -1,0 +1,127 @@
+.section {
+  scroll-margin-top: 90px;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(70px, 10vw, 130px) 0 clamp(60px, 8vw, 100px);
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 28px;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(44px, 6.6vw, 90px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #23262b;
+  margin: 0;
+  max-width: 14ch;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.lede {
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.55;
+  color: #41443e;
+  margin: 34px 0 0;
+  max-width: 46ch;
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 42px 0 0;
+}
+
+.ctaPrimary {
+  background: var(--accent);
+  color: #fbf5ea;
+  padding: 17px 32px;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ctaPrimary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(188, 90, 51, 0.28);
+}
+
+.ctaSecondary {
+  background: transparent;
+  color: #23262b;
+  padding: 17px 32px;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid rgba(35, 38, 43, 0.35);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ctaSecondary:hover {
+  border-color: #23262b;
+  background: rgba(35, 38, 43, 0.04);
+  transform: translateY(-2px);
+}
+
+.proof {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 54px 0 0;
+  max-width: 56ch;
+}
+
+.proofRule {
+  height: 1px;
+  width: 48px;
+  background: rgba(35, 38, 43, 0.3);
+  flex: none;
+}
+
+.proofText {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #5a5c53;
+  margin: 0;
+  font-weight: 500;
+}

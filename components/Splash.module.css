@@ -1,0 +1,53 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  animation: splashOut 3.4s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+.ring {
+  position: absolute;
+  width: min(46vmin, 360px);
+  height: min(46vmin, 360px);
+  border-radius: 50%;
+  border: 1px solid rgba(188, 90, 51, 0.5);
+  animation: splashRing 3.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.textWrap {
+  position: relative;
+  text-align: center;
+  padding: 0 24px;
+  animation: splashText 3.4s ease forwards;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a8273;
+  margin-bottom: 18px;
+}
+
+.headline {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #23262b;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--accent);
+}

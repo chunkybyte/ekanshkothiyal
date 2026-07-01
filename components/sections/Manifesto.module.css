@@ -1,0 +1,83 @@
+.section {
+  scroll-margin-top: 90px;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px, 11vw, 140px) 0;
+}
+
+.inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 24px;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(32px, 4.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #23262b;
+  margin: 0;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.paragraph {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.65;
+  color: #41443e;
+  margin: 34px 0 20px;
+  font-weight: 400;
+}
+
+.paragraph:last-of-type {
+  margin: 0;
+}
+
+.quoteBlock {
+  text-align: center;
+  margin: 64px 0 0;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  width: 64px;
+  background: rgba(35, 38, 43, 0.25);
+  margin: 0 auto 28px;
+}
+
+.ruleBottom {
+  display: block;
+  height: 1px;
+  width: 64px;
+  background: rgba(35, 38, 43, 0.25);
+  margin: 28px auto 0;
+}
+
+.quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.2;
+  color: #23262b;
+  margin: 0;
+}
