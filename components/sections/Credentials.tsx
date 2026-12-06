@@ -30,7 +30,7 @@ const cells = [
 
 export default function Credentials() {
   return (
-    <section id="credentials" className={styles.section}>
+    <section id="credentials" className={styles.section} data-surface="dark">
       <CredentialsShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>02 — The Credentials</p>

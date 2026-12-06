@@ -21,7 +21,7 @@ export const projects: Record<ProjectId, Project> = {
     tag: "Client · Unreleased",
     title: "European Luxury Apparel",
     tagline: "Bringing European luxury to India.",
-    image: "/assets/work-apparel.png",
+    image: "/assets/work-apparel.webp",
     scenes: [
       { label: "Hero", desc: "Timeless beauty, elegance." },
       { label: "Weekly selection", desc: "The collection, curated." },
@@ -37,7 +37,7 @@ export const projects: Record<ProjectId, Project> = {
     tag: "Live Site",
     title: "MAKLAW.IN",
     tagline: "Building trust in legal practice.",
-    image: "/assets/work-maklaw.png",
+    image: "/assets/work-maklaw.webp",
     scenes: [
       { label: "Before", desc: "The original site." },
       { label: "After", desc: "The persona-aware home." },
@@ -53,7 +53,7 @@ export const projects: Record<ProjectId, Project> = {
     tag: "Personal · The Concept",
     title: "FORMA",
     tagline: "A premium object-and-interior store, imagined.",
-    image: "/assets/work-forma.png",
+    image: "/assets/work-forma.webp",
     scenes: [
       { label: "Storefront", desc: "The quiet entrance." },
       { label: "Catalogue", desc: "Objects in context." },

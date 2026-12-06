@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(20, 16, 12, 0.55);
+  background: rgba(20, 16, 12, 0.58);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -16,10 +16,14 @@
   position: relative;
   width: 100%;
   max-width: 880px;
-  background: #ffffff;
+  background: var(--bg-light);
   border-radius: 8px;
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45);
   overflow: hidden;
+}
+
+.modal:focus {
+  outline: none;
 }
 
 .closeBtn {
@@ -31,8 +35,8 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(35, 38, 43, 0.16);
-  background: rgba(255, 255, 255, 0.92);
-  color: #23262b;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
   font-size: 19px;
   line-height: 1;
   cursor: pointer;
@@ -45,9 +49,9 @@
 }
 
 .closeBtn:hover {
-  background: #23262b;
-  color: #ffffff;
-  border-color: #23262b;
+  background: var(--ink);
+  color: var(--bg-light);
+  border-color: var(--ink);
 }
 
 .heroImage {
@@ -78,8 +82,8 @@
 
 .tag {
   display: inline-block;
-  background: #23262b;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--bg-light);
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
@@ -96,7 +100,7 @@
   font-size: clamp(30px, 4vw, 48px);
   line-height: 1.06;
   letter-spacing: -0.015em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -117,7 +121,7 @@
 }
 
 .scene {
-  border-top: 1px solid #e6e3dd;
+  border-top: 1px solid var(--border-light);
   padding-top: 14px;
 }
 
@@ -126,7 +130,7 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -134,7 +138,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.45;
-  color: #6b6a5f;
+  color: var(--ink-subtle);
   margin: 4px 0 0;
 }
 
@@ -144,7 +148,7 @@
   gap: 36px;
   margin: 44px 0 0;
   padding-top: 40px;
-  border-top: 1px solid #e6e3dd;
+  border-top: 1px solid var(--border-light);
 }
 
 .storyLabel {
@@ -161,7 +165,7 @@
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
-  color: #41443e;
+  color: var(--ink-secondary);
   margin: 0;
 }
 
@@ -169,7 +173,7 @@
   display: inline-block;
   margin: 36px 0 0;
   background: var(--accent);
-  color: #fbf5ea;
+  color: var(--on-accent);
   padding: 15px 30px;
   border-radius: 3px;
   font-family: var(--font-sans);
@@ -186,5 +190,5 @@
 .liveLink:hover {
   background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(188, 90, 51, 0.28);
+  box-shadow: 0 10px 24px rgba(166, 75, 39, 0.28);
 }

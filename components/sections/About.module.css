@@ -29,7 +29,7 @@
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
   max-width: 18ch;
 }
@@ -46,7 +46,7 @@
   font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.62;
-  color: #41443e;
+  color: var(--ink-secondary);
   margin: 0 0 20px;
 }
 
@@ -54,7 +54,7 @@
   font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.62;
-  color: #494c46;
+  color: var(--ink-body);
   margin: 0 0 18px;
 }
 
@@ -62,7 +62,7 @@
   font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.62;
-  color: #494c46;
+  color: var(--ink-body);
   margin: 0 0 20px;
 }
 
@@ -71,7 +71,7 @@
   font-style: italic;
   font-size: 18px;
   line-height: 1.5;
-  color: #6b6a5f;
+  color: var(--ink-subtle);
   margin: 0;
 }
 
@@ -88,7 +88,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid #e6e3dd;
+  border: 1px solid var(--border-light);
   box-shadow: 0 16px 40px rgba(35, 30, 20, 0.16);
   position: relative;
 }
@@ -104,5 +104,17 @@
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
-  color: #6b6a5f;
+  color: var(--ink-subtle);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(99, 96, 87, 0.45);
+  padding-bottom: 2px;
+  text-align: center;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mediumLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }

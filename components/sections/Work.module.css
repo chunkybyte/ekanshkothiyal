@@ -29,7 +29,7 @@
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -42,7 +42,7 @@
   font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.6;
-  color: #41443e;
+  color: var(--ink-secondary);
   margin: 24px 0 0;
   max-width: 52ch;
 }
@@ -55,22 +55,19 @@
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #e6e3dd;
+  position: relative;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
   border-radius: 4px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: 0 1px 3px rgba(35, 30, 20, 0.04);
-  cursor: pointer;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
     border-color 0.25s ease;
   text-align: left;
-  padding: 0;
-  font: inherit;
-  color: inherit;
 }
 
 .card:hover {
@@ -79,11 +76,17 @@
   transform: translateY(-4px);
 }
 
+.card:has(.cardTrigger:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-color: var(--accent);
+}
+
 .imageWrap {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-bottom: 1px solid #e6e3dd;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .image {
@@ -100,8 +103,8 @@
   top: 16px;
   left: 16px;
   z-index: 2;
-  background: #23262b;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--bg-light);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -113,6 +116,7 @@
 .badgeAccent {
   composes: badge;
   background: var(--accent);
+  color: var(--on-accent);
 }
 
 .cardBody {
@@ -127,14 +131,37 @@
   font-family: var(--font-serif);
   font-size: 25px;
   font-weight: 600;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
+}
+
+.cardTrigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cardTrigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.cardTrigger:focus-visible {
+  outline: none;
 }
 
 .cardText {
   font-size: 16px;
   line-height: 1.55;
-  color: #54564f;
+  color: var(--ink-muted);
   margin: 0;
   flex: 1;
 }

@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { projects, type ProjectId } from "@/lib/projects";
 import { WorkShapes } from "@/components/DecorShapes";
+import ProjectModal from "@/components/ProjectModal";
 import styles from "./Work.module.css";
 
 const cards: { id: ProjectId; badge: "dark" | "accent"; description: string }[] = [
@@ -8,7 +12,7 @@ const cards: { id: ProjectId; badge: "dark" | "accent"; description: string }[] 
     id: "apparel",
     badge: "dark",
     description:
-      "Bringing European luxury to India — making a ₹25–35K price feel inevitable in a fast-fashion market surging 30–40% a year.",
+      "Bringing European luxury to India — making a ₹25K–₹35K price feel inevitable in a fast-fashion market surging 30–40% a year.",
   },
   {
     id: "maklaw",
@@ -24,7 +28,9 @@ const cards: { id: ProjectId; badge: "dark" | "accent"; description: string }[] 
   },
 ];
 
-export default function Work({ onOpenProject }: { onOpenProject: (id: ProjectId) => void }) {
+export default function Work() {
+  const [openProject, setOpenProject] = useState<ProjectId | null>(null);
+
   return (
     <section id="work" className={styles.section}>
       <WorkShapes />
@@ -41,19 +47,7 @@ export default function Work({ onOpenProject }: { onOpenProject: (id: ProjectId)
           {cards.map((card) => {
             const project = projects[card.id];
             return (
-              <article
-                key={card.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpenProject(card.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onOpenProject(card.id);
-                  }
-                }}
-                className={styles.card}
-              >
+              <article key={card.id} className={styles.card}>
                 <div className={styles.imageWrap}>
                   <Image
                     src={project.image}
@@ -67,15 +61,29 @@ export default function Work({ onOpenProject }: { onOpenProject: (id: ProjectId)
                   </span>
                 </div>
                 <div className={styles.cardBody}>
-                  <h3 className={styles.cardTitle}>{project.title}</h3>
+                  <h3 className={styles.cardTitle}>
+                    <button
+                      type="button"
+                      className={styles.cardTrigger}
+                      onClick={() => setOpenProject(card.id)}
+                    >
+                      {project.title}
+                    </button>
+                  </h3>
                   <p className={styles.cardText}>{card.description}</p>
-                  <span className={styles.cardLink}>Read the story →</span>
+                  <span className={styles.cardLink} aria-hidden="true">
+                    Read the story →
+                  </span>
                 </div>
               </article>
             );
           })}
         </div>
       </div>
+
+      {openProject && (
+        <ProjectModal project={projects[openProject]} onClose={() => setOpenProject(null)} />
+      )}
     </section>
   );
 }

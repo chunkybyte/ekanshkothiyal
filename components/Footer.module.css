@@ -1,6 +1,6 @@
 .footer {
   background: var(--dark);
-  border-top: 1px solid rgba(236, 227, 210, 0.14);
+  border-top: 1px solid var(--border-dark);
   padding: 32px clamp(20px, 4vw, 48px);
 }
 
@@ -25,5 +25,5 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7e867e;
+  color: var(--ink-on-dark-muted);
 }

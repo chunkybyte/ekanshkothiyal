@@ -29,7 +29,7 @@
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -42,7 +42,7 @@
   font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.65;
-  color: #41443e;
+  color: var(--ink-secondary);
   margin: 34px 0 20px;
   font-weight: 400;
 }
@@ -78,6 +78,6 @@
   font-weight: 500;
   font-size: clamp(26px, 3.4vw, 40px);
   line-height: 1.2;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
 }

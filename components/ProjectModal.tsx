@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
 import styles from "./ProjectModal.module.css";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function ProjectModal({
   project,
@@ -12,25 +15,102 @@ export default function ProjectModal({
   project: Project;
   onClose: () => void;
 }) {
+  const titleId = useId();
+  const descId = useId();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const pointerDownOnBackdrop = useRef(false);
+
   useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    closeBtnRef.current?.focus();
+
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
     };
   }, []);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === "Tab" && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (!focusables.length) {
+          e.preventDefault();
+          modalRef.current.focus();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || active === first || !modalRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !modalRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button aria-label="Close" className={styles.closeBtn} onClick={onClose}>
+    <div
+      className={styles.overlay}
+      onMouseDown={(e) => {
+        pointerDownOnBackdrop.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget && pointerDownOnBackdrop.current) {
+          onClose();
+        }
+        pointerDownOnBackdrop.current = false;
+      }}
+    >
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descId}
+        tabIndex={-1}
+        className={styles.modal}
+      >
+        <button
+          ref={closeBtnRef}
+          type="button"
+          aria-label="Close project details"
+          className={styles.closeBtn}
+          onClick={onClose}
+        >
           ✕
         </button>
 
@@ -40,7 +120,7 @@ export default function ProjectModal({
               src={project.image}
               alt={project.title}
               fill
-              sizes="880px"
+              sizes="(max-width: 912px) 100vw, 880px"
               className={styles.heroImg}
             />
             <div className={styles.heroGradient} />
@@ -49,8 +129,12 @@ export default function ProjectModal({
 
         <div className={styles.body}>
           <span className={styles.tag}>{project.tag}</span>
-          <h2 className={styles.title}>{project.title}</h2>
-          <p className={styles.tagline}>{project.tagline}</p>
+          <h2 id={titleId} className={styles.title}>
+            {project.title}
+          </h2>
+          <p id={descId} className={styles.tagline}>
+            {project.tagline}
+          </p>
 
           <div className={styles.scenes}>
             {project.scenes.map((sc, i) => (
@@ -76,7 +160,7 @@ export default function ProjectModal({
             <a
               href={project.live}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className={styles.liveLink}
             >
               Visit live site →

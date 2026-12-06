@@ -2,13 +2,13 @@
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: #ffffff;
+  background: var(--bg-light);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   pointer-events: none;
-  animation: splashOut 3.4s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation: splashOut 2.2s cubic-bezier(0.7, 0, 0.3, 1) forwards;
 }
 
 .ring {
@@ -16,15 +16,15 @@
   width: min(46vmin, 360px);
   height: min(46vmin, 360px);
   border-radius: 50%;
-  border: 1px solid rgba(188, 90, 51, 0.5);
-  animation: splashRing 3.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  border: 1px solid rgba(166, 75, 39, 0.5);
+  animation: splashRing 2.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 .textWrap {
   position: relative;
   text-align: center;
   padding: 0 24px;
-  animation: splashText 3.4s ease forwards;
+  animation: splashText 2.2s ease forwards;
 }
 
 .eyebrow {
@@ -33,7 +33,7 @@
   font-size: 13px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #8a8273;
+  color: var(--ink-subtle);
   margin-bottom: 18px;
 }
 
@@ -44,7 +44,7 @@
   font-size: clamp(2rem, 4.8vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: #23262b;
+  color: var(--ink);
 }
 
 .headline em {

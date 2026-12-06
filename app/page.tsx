@@ -1,11 +1,8 @@
-"use client";
-
-import { useRef, useState } from "react";
+import MotionShell from "@/components/MotionShell";
 import Splash from "@/components/Splash";
 import Header from "@/components/Header";
 import TocRail from "@/components/TocRail";
 import Footer from "@/components/Footer";
-import ProjectModal from "@/components/ProjectModal";
 import Hero from "@/components/sections/Hero";
 import Credentials from "@/components/sections/Credentials";
 import Manifesto from "@/components/sections/Manifesto";
@@ -14,47 +11,30 @@ import Work from "@/components/sections/Work";
 import FoundByAI from "@/components/sections/FoundByAI";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
-import { useScrollSpy } from "@/lib/useScrollSpy";
-import { useMotionEngine } from "@/lib/useMotionEngine";
-import { projects, tocItems, type ProjectId } from "@/lib/projects";
-
-const sectionIds = tocItems.map((t) => t.id);
 
 export default function Home() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const active = useScrollSpy(sectionIds, "premise");
-  const [openProject, setOpenProject] = useState<ProjectId | null>(null);
-
-  useMotionEngine(rootRef);
-
   return (
-    <div
-      ref={rootRef}
-      style={{
-        background: "#FFFFFF",
-        color: "#23262B",
-        position: "relative",
-        overflowX: "hidden",
-      }}
-    >
+    <MotionShell>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <Splash />
       <Header />
-      <TocRail active={active} />
+      <TocRail />
 
-      <Hero />
-      <Credentials />
-      <Manifesto />
-      <Method />
-      <Work onOpenProject={setOpenProject} />
-      <FoundByAI />
-      <About />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <Credentials />
+        <Manifesto />
+        <Method />
+        <Work />
+        <FoundByAI />
+        <About />
+        <Contact />
+      </main>
 
       <Footer />
-
-      {openProject && (
-        <ProjectModal project={projects[openProject]} onClose={() => setOpenProject(null)} />
-      )}
-    </div>
+    </MotionShell>
   );
 }

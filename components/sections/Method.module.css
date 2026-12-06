@@ -2,7 +2,7 @@
   scroll-margin-top: 90px;
   position: relative;
   overflow: hidden;
-  background: #f4f4f2;
+  background: var(--bg-subtle);
   padding: clamp(80px, 11vw, 140px) 0;
 }
 
@@ -30,7 +30,7 @@
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -38,7 +38,7 @@
   font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.6;
-  color: #41443e;
+  color: var(--ink-secondary);
   margin: 24px 0 0;
   max-width: 52ch;
 }
@@ -51,7 +51,7 @@
 }
 
 .step {
-  border-top: 2px solid #23262b;
+  border-top: 2px solid var(--ink);
   padding-top: 22px;
 }
 
@@ -76,20 +76,20 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #23262b;
+  color: var(--ink);
 }
 
 .stepText {
   font-size: 17px;
   line-height: 1.6;
-  color: #494c46;
+  color: var(--ink-body);
   margin: 0;
   font-weight: 400;
 }
 
 .proof {
   margin: 80px 0 0;
-  border-top: 1px solid rgba(35, 38, 43, 0.14);
+  border-top: 1px solid var(--border-subtle);
   padding-top: 52px;
 }
 
@@ -109,7 +109,7 @@
   font-size: clamp(26px, 3.2vw, 38px);
   line-height: 1.12;
   letter-spacing: -0.01em;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
   max-width: 20ch;
 }
@@ -118,7 +118,7 @@
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
-  color: #494c46;
+  color: var(--ink-body);
   margin: 18px 0 0;
   max-width: 56ch;
 }
@@ -131,8 +131,8 @@
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #e6e3dd;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
   border-radius: 5px;
   padding: 26px 26px 28px;
   display: flex;
@@ -146,7 +146,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #a0998a;
+  color: var(--ink-subtle);
 }
 
 .tagAfter {
@@ -162,10 +162,10 @@
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.5;
-  color: #9a958a;
+  color: var(--ink-subtle);
   margin: 0;
   text-decoration: line-through;
-  text-decoration-color: rgba(154, 149, 138, 0.55);
+  text-decoration-color: rgba(99, 96, 87, 0.55);
 }
 
 .arrow {
@@ -178,7 +178,7 @@
   font-family: var(--font-serif);
   font-size: 20px;
   line-height: 1.32;
-  color: #23262b;
+  color: var(--ink);
   margin: 0;
   font-weight: 500;
 }

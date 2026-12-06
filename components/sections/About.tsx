@@ -16,18 +16,18 @@ export default function About() {
               site to say something true.
             </p>
             <p className={styles.paragraph}>
-              Ekansh Kothiyal has spent a decade building large-scale applications — technically
-              leading conversion and experimentation work for e-commerce, finance and media
-              brands across the US, EU and UK.
+              I&apos;ve spent a decade building large-scale applications — technically leading
+              conversion and experimentation work for e-commerce, finance, and media brands across
+              the US, EU, and UK.
             </p>
             <p className={styles.paragraphLast}>
               With a background in Indian psychology and design — and an ongoing fascination with
-              why people do what they do, online and off — he helps clients craft stories that
-              convert and architects robust solutions across e-commerce, learning and editorial
+              why people do what they do, online and off — I help clients craft stories that
+              convert and architect robust solutions across e-commerce, learning, and editorial
               domains.
             </p>
             <p className={styles.signoff}>
-              Based in Dehradun. Working with brands who want their site to say something true.
+              Based in Dehradun. Working directly with founders and teams worldwide.
             </p>
           </div>
           <div className={styles.portraitCol}>
@@ -40,7 +40,14 @@ export default function About() {
                 className={styles.portraitImg}
               />
             </div>
-            <span className={styles.mediumLink}>Writes on code &amp; consciousness — on Medium</span>
+            <a
+              href="https://ekanshkothiyal.medium.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.mediumLink}
+            >
+              I write on code &amp; consciousness — on Medium →
+            </a>
           </div>
         </div>
       </div>

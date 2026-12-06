@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 function Layer({ children }: { children: React.ReactNode }) {
   return (
     <div
+      aria-hidden="true"
       style={{
         position: "absolute",
         inset: 0,
