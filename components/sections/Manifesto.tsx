@@ -1,10 +1,8 @@
-import { ManifestoShapes } from "@/components/DecorShapes";
 import styles from "./Manifesto.module.css";
 
 export default function Manifesto() {
   return (
     <section id="manifesto" className={styles.section}>
-      <ManifestoShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>03 — The Manifesto</p>
         <h2 className={styles.headline}>

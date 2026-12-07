@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { projects, type ProjectId } from "@/lib/projects";
-import { WorkShapes } from "@/components/DecorShapes";
 import ProjectModal from "@/components/ProjectModal";
 import styles from "./Work.module.css";
 
@@ -33,7 +32,6 @@ export default function Work() {
 
   return (
     <section id="work" className={styles.section}>
-      <WorkShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>05 — Selected Work</p>
         <h2 className={styles.headline}>

@@ -1,4 +1,3 @@
-import { MethodShapes } from "@/components/DecorShapes";
 import styles from "./Method.module.css";
 
 const steps = [
@@ -42,7 +41,6 @@ const rewrites = [
 export default function Method() {
   return (
     <section id="method" className={styles.section}>
-      <MethodShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>04 — The Method</p>
         <h2 className={styles.headline}>How the story gets rewritten.</h2>

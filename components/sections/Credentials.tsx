@@ -1,4 +1,3 @@
-import { CredentialsShapes } from "@/components/DecorShapes";
 import styles from "./Credentials.module.css";
 
 const cells = [
@@ -31,7 +30,6 @@ const cells = [
 export default function Credentials() {
   return (
     <section id="credentials" className={styles.section} data-surface="dark">
-      <CredentialsShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>02 — The Credentials</p>
         <h2 className={styles.headline}>

@@ -1,10 +1,8 @@
-import { ContactShapes } from "@/components/DecorShapes";
 import styles from "./Contact.module.css";
 
 export default function Contact() {
   return (
     <section id="contact" className={styles.section} data-surface="dark">
-      <ContactShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>08 — The Conversation</p>
         <h2 className={styles.headline}>

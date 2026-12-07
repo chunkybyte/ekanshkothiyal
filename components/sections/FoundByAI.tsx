@@ -1,10 +1,8 @@
-import { AiShapes } from "@/components/DecorShapes";
 import styles from "./FoundByAI.module.css";
 
 export default function FoundByAI() {
   return (
     <section id="ai" className={styles.section} data-surface="dark">
-      <AiShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>06 — Found by AI</p>
         <h2 className={styles.headline}>

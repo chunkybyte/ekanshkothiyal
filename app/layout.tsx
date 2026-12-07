@@ -131,8 +131,6 @@ const jsonLd = {
   ],
 };
 
-const splashPrePaintScript = `(function(){try{if(sessionStorage.getItem('ek_splash_seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.splashSeen='1';}}catch(e){}})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -145,7 +143,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: splashPrePaintScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

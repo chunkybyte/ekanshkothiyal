@@ -1,7 +1,4 @@
-import MotionShell from "@/components/MotionShell";
-import Splash from "@/components/Splash";
 import Header from "@/components/Header";
-import TocRail from "@/components/TocRail";
 import Footer from "@/components/Footer";
 import Hero from "@/components/sections/Hero";
 import Credentials from "@/components/sections/Credentials";
@@ -14,14 +11,12 @@ import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <MotionShell>
+    <div className="page-shell">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      <Splash />
       <Header />
-      <TocRail />
 
       <main id="main-content">
         <Hero />
@@ -35,6 +30,6 @@ export default function Home() {
       </main>
 
       <Footer />
-    </MotionShell>
+    </div>
   );
 }

@@ -1,10 +1,8 @@
-import { PremiseShapes } from "@/components/DecorShapes";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
     <section id="premise" className={styles.section}>
-      <PremiseShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>Conversion &amp; UX Consultant · Dehradun — Working worldwide</p>
         <h1 className={styles.headline}>

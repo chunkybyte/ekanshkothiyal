@@ -1,11 +1,9 @@
 import Image from "next/image";
-import { AboutShapes } from "@/components/DecorShapes";
 import styles from "./About.module.css";
 
 export default function About() {
   return (
     <section id="about" className={styles.section}>
-      <AboutShapes />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>07 — The Thinking</p>
         <h2 className={styles.headline}>The thinking behind the work.</h2>
@@ -46,7 +44,8 @@ export default function About() {
               rel="noopener noreferrer"
               className={styles.mediumLink}
             >
-              I write on code &amp; consciousness — on Medium →
+              I write on code &amp; consciousness — on{" "}
+              <span style={{ whiteSpace: "nowrap" }}>Medium →</span>
             </a>
           </div>
         </div>
