@@ -40,10 +40,17 @@ export default function SmoothScroll() {
       window.history.pushState(null, "", hash);
     };
 
+    const onStop = () => lenis.stop();
+    const onStart = () => lenis.start();
+
     document.addEventListener("click", onAnchorClick);
+    window.addEventListener("lenis:stop", onStop);
+    window.addEventListener("lenis:start", onStart);
 
     return () => {
       document.removeEventListener("click", onAnchorClick);
+      window.removeEventListener("lenis:stop", onStop);
+      window.removeEventListener("lenis:start", onStart);
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
     };

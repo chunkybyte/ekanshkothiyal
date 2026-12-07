@@ -23,10 +23,13 @@ export default function ProjectModal({
 
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
     const prevPaddingRight = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
+    window.dispatchEvent(new Event("lenis:stop"));
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     if (scrollbarWidth > 0) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
@@ -35,8 +38,10 @@ export default function ProjectModal({
     closeBtnRef.current?.focus();
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       document.body.style.paddingRight = prevPaddingRight;
+      window.dispatchEvent(new Event("lenis:start"));
       if (previousFocus && typeof previousFocus.focus === "function") {
         previousFocus.focus();
       }
@@ -85,6 +90,7 @@ export default function ProjectModal({
   return (
     <div
       className={styles.overlay}
+      data-lenis-prevent
       onMouseDown={(e) => {
         pointerDownOnBackdrop.current = e.target === e.currentTarget;
       }}
