@@ -96,11 +96,11 @@
 }
 
 .title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(30px, 4vw, 48px);
+  font-size: clamp(28px, 3.8vw, 46px);
   line-height: 1.06;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   color: var(--ink);
   margin: 0;
 }

@@ -1,3 +1,4 @@
+import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Hero from "@/components/sections/Hero";
@@ -12,6 +13,7 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <div className="page-shell">
+      <SmoothScroll />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
