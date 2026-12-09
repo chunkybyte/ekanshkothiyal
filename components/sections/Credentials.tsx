@@ -152,69 +152,15 @@ export default function Credentials() {
   return (
     <section id="credentials" className={styles.section} data-surface="dark">
       <div className={styles.inner}>
-        <div className={styles.headRow}>
-          <div>
-            <p className={styles.eyebrow}>02 — The Credentials</p>
-            <h2 className={styles.headline}>
-              You&apos;ve already seen the work. You just didn&apos;t see my name on it.
-            </h2>
-            <p className={styles.lede}>
-              For ten years I&apos;ve been the senior-most developer and design lead inside the
-              studios that build for the world&apos;s largest brands. Contracts keep their logos off
-              this page — not the standard of the work.
-            </p>
-          </div>
-
-          <div className={styles.ndaSeal} aria-hidden="true">
-            <svg viewBox="0 0 120 120" width="116" height="116" fill="none">
-              <circle
-                cx="60"
-                cy="60"
-                r="55"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeDasharray="3 3"
-                opacity="0.45"
-              />
-              <circle cx="60" cy="60" r="44" stroke="currentColor" strokeWidth="0.9" opacity="0.28" />
-              <line x1="28" y1="51" x2="92" y2="51" stroke="currentColor" strokeWidth="0.8" opacity="0.3" />
-              <line x1="28" y1="69" x2="92" y2="69" stroke="currentColor" strokeWidth="0.8" opacity="0.3" />
-              <text
-                x="60"
-                y="43"
-                textAnchor="middle"
-                fill="currentColor"
-                fontSize="8.5"
-                letterSpacing="2.2"
-                opacity="0.72"
-              >
-                FORTUNE 500
-              </text>
-              <text
-                x="60"
-                y="63.5"
-                textAnchor="middle"
-                fill="var(--accent-on-dark)"
-                fontSize="11"
-                fontWeight="600"
-                letterSpacing="2.6"
-              >
-                UNDER NDA
-              </text>
-              <text
-                x="60"
-                y="81"
-                textAnchor="middle"
-                fill="currentColor"
-                fontSize="8.5"
-                letterSpacing="2"
-                opacity="0.72"
-              >
-                10+ YEARS
-              </text>
-            </svg>
-          </div>
-        </div>
+        <p className={styles.eyebrow}>02 — The Credentials</p>
+        <h2 className={styles.headline}>
+          You&apos;ve already seen the work. You just didn&apos;t see my name on it.
+        </h2>
+        <p className={styles.lede}>
+          For ten years I&apos;ve been the senior-most developer and design lead inside the
+          studios that build for the world&apos;s largest brands. Contracts keep their logos off
+          this page — not the standard of the work.
+        </p>
 
         <div className={styles.grid}>
           {cells.map((cell) => (
