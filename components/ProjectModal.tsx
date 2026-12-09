@@ -162,16 +162,21 @@ export default function ProjectModal({
             </div>
           </div>
 
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.liveLink}
-            >
-              Visit live site →
-            </a>
-          )}
+          <div className={styles.modalActions}>
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.liveLink}
+              >
+                Visit live site →
+              </a>
+            )}
+            <button type="button" className={styles.bottomCloseBtn} onClick={onClose}>
+              Close
+            </button>
+          </div>
         </div>
       </div>
     </div>

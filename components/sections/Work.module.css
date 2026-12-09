@@ -103,24 +103,23 @@
 }
 
 .badge {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  z-index: 2;
-  background: var(--ink);
-  color: var(--bg-light);
-  font-size: 12px;
+  align-self: flex-start;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-light);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 7px 12px;
+  padding: 5px 10px;
   border-radius: 3px;
 }
 
 .badgeAccent {
   composes: badge;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: rgba(166, 75, 39, 0.1);
+  border-color: rgba(166, 75, 39, 0.3);
+  color: var(--accent);
 }
 
 .cardBody {

@@ -44,15 +44,16 @@ export default function Manifesto() {
       rafId = 0;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const start = vh * 0.88;
-      const end = vh * 0.24;
+      const isMobile = window.innerWidth <= 640;
+      const start = vh * (isMobile ? 0.94 : 0.9);
+      const end = vh * (isMobile ? 0.52 : 0.36);
       const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
       const total = spans.length;
 
       for (let i = 0; i < total; i++) {
         const wordPos = i / total;
-        const local = Math.min(1, Math.max(0, (progress - wordPos * 0.82) / 0.2));
-        spans[i].style.opacity = (0.18 + local * 0.82).toFixed(3);
+        const local = Math.min(1, Math.max(0, (progress - wordPos * 0.78) / 0.22));
+        spans[i].style.opacity = (0.28 + local * 0.72).toFixed(3);
       }
     };
 

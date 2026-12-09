@@ -54,11 +54,11 @@ export default function Work() {
                     sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 360px"
                     className={styles.image}
                   />
+                </div>
+                <div className={styles.cardBody}>
                   <span className={card.badge === "accent" ? styles.badgeAccent : styles.badge}>
                     {project.tag}
                   </span>
-                </div>
-                <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>
                     <button
                       type="button"

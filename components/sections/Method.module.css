@@ -189,3 +189,23 @@
   margin: 0;
   font-weight: 500;
 }
+
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .stepsGrid {
+    margin-top: 40px;
+  }
+
+  .proof {
+    margin-top: 56px;
+    padding-top: 40px;
+  }
+
+  .card {
+    padding: 22px 20px 24px;
+    gap: 10px;
+  }
+}

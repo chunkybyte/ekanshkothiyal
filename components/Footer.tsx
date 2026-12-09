@@ -9,7 +9,12 @@ export default function Footer() {
         <a href="#premise" className={styles.wordmark}>
           Ekansh Kothiyal
         </a>
-        <span className={styles.meta}>Conversion &amp; UX Consultant · © {year}</span>
+        <div className={styles.right}>
+          <span className={styles.meta}>Conversion &amp; UX Consultant · © {year}</span>
+          <a href="#premise" className={styles.topLink}>
+            Back to top ↑
+          </a>
+        </div>
       </div>
     </footer>
   );
