@@ -27,6 +27,12 @@
   outline: none;
 }
 
+.modalPortrait {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  max-width: 960px;
+}
+
 .closeBtn {
   position: absolute;
   top: 18px;
@@ -60,6 +66,25 @@
   aspect-ratio: 21 / 9;
   overflow: hidden;
   background: var(--dark);
+}
+
+.portraitImage {
+  position: relative;
+  min-height: 440px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+@media (max-width: 760px) {
+  .modalPortrait {
+    grid-template-columns: 1fr;
+  }
+
+  .portraitImage {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
 }
 
 .heroImg {

@@ -108,7 +108,7 @@ export default function ProjectModal({
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className={styles.modal}
+        className={project.portrait ? `${styles.modal} ${styles.modalPortrait}` : styles.modal}
       >
         <button
           ref={closeBtnRef}
@@ -121,12 +121,12 @@ export default function ProjectModal({
         </button>
 
         {project.image && (
-          <div className={styles.heroImage}>
+          <div className={project.portrait ? styles.portraitImage : styles.heroImage}>
             <Image
               src={project.image}
               alt={project.title}
               fill
-              sizes="(max-width: 912px) 100vw, 880px"
+              sizes={project.portrait ? "(max-width: 760px) 100vw, 340px" : "(max-width: 912px) 100vw, 880px"}
               className={styles.heroImg}
             />
             <div className={styles.heroGradient} />

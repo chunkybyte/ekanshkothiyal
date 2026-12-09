@@ -10,6 +10,7 @@ export interface Project {
   title: string;
   tagline: string;
   image: string;
+  portrait?: boolean;
   scenes: ProjectScene[];
   problem: string;
   solution: string;
@@ -21,7 +22,8 @@ export const projects: Record<ProjectId, Project> = {
     tag: "Client · Unreleased",
     title: "European Luxury Apparel",
     tagline: "Bringing European luxury to India.",
-    image: "/assets/work-apparel.webp",
+    image: "/assets/work-apparel.jpg",
+    portrait: true,
     scenes: [
       { label: "Hero", desc: "Timeless beauty, elegance." },
       { label: "Weekly selection", desc: "The collection, curated." },
@@ -37,7 +39,7 @@ export const projects: Record<ProjectId, Project> = {
     tag: "Live Site",
     title: "MAKLAW.IN",
     tagline: "Building trust in legal practice.",
-    image: "/assets/work-maklaw.webp",
+    image: "/assets/work-maklaw.png",
     scenes: [
       { label: "Before", desc: "The original site." },
       { label: "After", desc: "The persona-aware home." },
@@ -53,7 +55,7 @@ export const projects: Record<ProjectId, Project> = {
     tag: "Personal · The Concept",
     title: "FORMA",
     tagline: "A premium object-and-interior store, imagined.",
-    image: "/assets/work-forma.webp",
+    image: "/assets/work-forma.jpg",
     scenes: [
       { label: "Storefront", desc: "The quiet entrance." },
       { label: "Catalogue", desc: "Objects in context." },
